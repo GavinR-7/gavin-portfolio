@@ -17,12 +17,6 @@ export const labFraming =
 
 export const labEntries: readonly LabEntry[] = [
   {
-    title: "Canvas Course Archiver",
-    status: "building",
-    summary:
-      "Ingestion pipeline that archives Cornell Canvas courses into a clean, queryable manifest — the foundation layer for a course tutor.",
-  },
-  {
     title: "ECE Course Tutor",
     status: "design",
     summary:
