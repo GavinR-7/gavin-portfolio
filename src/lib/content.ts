@@ -40,6 +40,17 @@ export const projectSchema = z.object({
   /** Where it runs. Absent for work with nothing public to open (coursework, private tools). */
   liveUrl: z.url().optional(),
   repoUrl: z.url().optional(),
+  /** Shown instead of a link while the code exists but is not public yet. */
+  repoNote: z.string().optional(),
+  /** A screenshot taken from the project's own repo docs. */
+  image: z
+    .object({
+      src: z.string().startsWith("/projects/"),
+      alt: z.string().min(1),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    })
+    .optional(),
   client: z.string().optional(),
   timeline: z.string().optional(),
   /** One line of plain-English outcome for the card. */

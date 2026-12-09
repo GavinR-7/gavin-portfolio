@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { ExternalLink } from "@/components/external-link";
@@ -41,6 +42,17 @@ export function ProjectCard({ project }: { project: Project }) {
         <StatusBadge status={project.status} />
       </div>
 
+      {project.image ? (
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          width={project.image.width}
+          height={project.image.height}
+          sizes="(min-width: 640px) 440px, 100vw"
+          className="border-line mt-4 aspect-[16/10] w-full rounded-sm border object-cover object-top"
+        />
+      ) : null}
+
       <p className="text-muted mt-3 text-sm leading-relaxed">{project.summary}</p>
 
       <dl className="border-line mt-5 grid gap-x-6 gap-y-2 border-t pt-4 sm:grid-cols-2">
@@ -66,6 +78,8 @@ export function ProjectCard({ project }: { project: Project }) {
               </ExternalLink>
             ))}
         </div>
+      ) : project.repoNote ? (
+        <p className="label-face text-muted mt-4">{project.repoNote}</p>
       ) : null}
     </article>
   );
