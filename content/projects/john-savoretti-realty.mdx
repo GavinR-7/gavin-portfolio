@@ -48,14 +48,16 @@ badge on it.
 
 ### One typed Listing model keyed on dealType
 
-Listings come from a Postgres database fed by the MLS data, and every page reads
-them through one typed `Listing` shape. `dealType` is `sale`, `rent` or `commercial`,
+The site reads listings from a Postgres database through one typed `Listing`
+shape. An MLS feed integration is implemented in the code; whether it is
+running in production depends on feed approval, which is not settled, so this page does
+not claim live MLS data. `dealType` is `sale`, `rent` or `commercial`,
 and it decides how a listing is priced (rentals show `/mo`), which route it lives
 on and which filters apply.
 
 It is a flat type, not a discriminated union. Fields that only some listings have,
 like `beds`, `squareFeet` and `lotSize`, are optional, and `status` is one shared
-set of values. That was the pragmatic call for feed data, where a row can arrive
+set of values. That was the pragmatic call for feed-shaped data, where a row can arrive
 with fields missing. The cost is the one I describe in the writing post: the type
 can't stop a rental from carrying a sale-shaped field, so components guard on
 what's present.
@@ -87,8 +89,7 @@ enough for any figure to be honest, and a made-up one would be worse than none.
 
 ## What's next
 
-The custom domain migration is in progress; the Vercel URL above is the live site
-until it cuts over. Beyond that, the thing I'd add next is measurement: right now I
+The custom domain has not cut over yet, so the Vercel URL above is the address of the production deployment. Beyond that, the thing I'd add next is measurement: right now I
 can describe what the site does structurally but not what it does commercially, and
 those are different claims.
 
