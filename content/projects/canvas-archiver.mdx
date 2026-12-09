@@ -7,7 +7,7 @@ role: "Solo: design, build, tests"
 stack: ["TypeScript", "React", "WXT", "Chrome Manifest V3", "Vitest"]
 repoUrl: https://github.com/GavinR-7/canvas-archiver
 timeline: Sep to Oct 2026
-summary: "A Chrome extension that shows a Cornell student their due dates and course files from Canvas, Gradescope and Ed in one place. It reads through the browser session you already have, with no tokens, no password and no server of mine. Data stays on your own computer by default. Two opt-in features go further: syncing a due-date file to a GitHub repo you name, and course chat, which sends the course text you select to Anthropic using your own API key."
+summary: "A Chrome extension that shows a Cornell student their due dates and course files from Canvas, Gradescope and Ed in one place. It reads through the browser session you already have, with no tokens, no password and no server of mine. Data stays on your own computer by default. Two opt-in features go further: syncing a due-date file to a GitHub repo you name, and course chat, where you pick a course and ask a question, and the extension sends the question plus up to 8 matching passages from that course to Anthropic using your own API key."
 outcomeLine: "Unpacked release candidate, not through Chrome Web Store review: 523 automated tests at commit 566ccc2 (236 at an earlier commit), Cornell students only."
 publishedAt: 2026-10-25
 caseStudy: true
@@ -40,15 +40,16 @@ backend and no analytics.
   syllabus into a folder you pick. It only fetches what changed since the last run.
 - **Week schedule.** A weekly page built from your class times and the deadlines.
 - **Course chat.** Ask a question about a course and get an answer with the passages
-  it came from. It is off for every course until you tick that course's box. It uses
-  your own API key, and when you ask, the selected course text is sent to Anthropic.
+  it came from. It is off for every course until you tick that course's box. You pick
+  a course and ask. The extension finds up to 8 matching passages in that course's saved
+  text and sends them with your question to Anthropic, using your own API key.
 - **Opt-in extras.** A due date file synced to a GitHub repo you name, and a nightly
   file run. Both are off by default.
 
 It is read-only toward Canvas, Gradescope and Ed: it never submits, edits or deletes
 anything on those sites. The two opt-in features are the exceptions to "stays on your
-computer". Sync writes the due-date file to the GitHub repo you name, and chat sends the
-selected course text to Anthropic. Both are off until you turn them on.
+computer". Sync writes the due-date file to the GitHub repo you name, and chat sends your question and up
+to 8 matching passages from the course you picked to Anthropic. Both are off until you turn them on.
 
 ## How it's built
 
