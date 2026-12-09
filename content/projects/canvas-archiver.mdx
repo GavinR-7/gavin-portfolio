@@ -73,9 +73,10 @@ anything on Canvas, Gradescope or Ed.
 
 ## Measured numbers
 
-From the canvas-archiver repository at the head of pull request #9 (commit
-`a1154c8`), read on 2026-10-25. Test and type results are from running the
-repo's own commands.
+As of 2026-10-25, from the canvas-archiver repository at the head of pull
+request #9 (commit `a1154c8`), except the test count, which I re-ran on
+2026-12-09 at commit `566ccc2` (the release candidate, pull request #44). Test
+and type results are from running the repo's own commands.
 
 <div className="border-line my-6 overflow-x-auto rounded-sm border">
 <table className="w-full min-w-[34rem] border-collapse text-left text-sm [&_th]:px-3 [&_th]:py-2 [&_th]:font-semibold [&_td]:px-3 [&_td]:py-2 [&_td]:align-top [&_tr]:border-line [&_tr]:border-b [&_tr:last-child]:border-b-0 [&_thead]:bg-surface [&_td]:text-ink/90 [&_code]:bg-surface [&_code]:border-line [&_code]:rounded-sm [&_code]:border [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.85em]">
@@ -83,8 +84,8 @@ repo's own commands.
     <tr><th>What</th><th>Number</th><th>How it's counted</th></tr>
   </thead>
   <tbody>
-    <tr><td>Automated tests, extension</td><td>236</td><td>All passing, in 16 test files, from <code>npm test</code> in <code>extension/</code></td></tr>
-    <tr><td>Type check</td><td>Clean</td><td><code>tsc --noEmit</code> reports no errors</td></tr>
+    <tr><td>Automated tests, extension</td><td>523</td><td>All passing, in 43 test files, from <code>npx vitest run</code> in <code>extension/</code> at commit <code>566ccc2</code>. It was 236 in 16 files at <code>a1154c8</code></td></tr>
+    <tr><td>Type check</td><td>Clean</td><td><code>tsc --noEmit</code> reports no errors, re-run at <code>566ccc2</code></td></tr>
     <tr><td>Automated tests, Python version</td><td>117</td><td>The repo README's figure for the frozen command line tool. I did not re-run these for this page</td></tr>
     <tr><td>Pull requests</td><td>9</td><td>All open, stacked one on the next, none merged. Only the first milestone is on <code>main</code></td></tr>
     <tr><td>Commits on the stack</td><td>32</td><td>From the first commit on 2026-09-17 to the last on 2026-10-24</td></tr>
