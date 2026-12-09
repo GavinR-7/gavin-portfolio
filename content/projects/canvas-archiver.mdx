@@ -7,8 +7,8 @@ role: "Solo: design, build, tests"
 stack: ["TypeScript", "React", "WXT", "Chrome Manifest V3", "Vitest"]
 repoUrl: https://github.com/GavinR-7/canvas-archiver
 timeline: Sep to Oct 2026
-summary: A Chrome extension that shows a Cornell student their due dates and course files from Canvas, Gradescope and Ed in one place. It reads through the browser session you already have, with no tokens, no password and no server, and keeps everything on your own computer.
-outcomeLine: "Built and tested, not yet published: 236 automated tests passing, nine pull requests open, Cornell students only."
+summary: "A Chrome extension that shows a Cornell student their due dates and course files from Canvas, Gradescope and Ed in one place. It reads through the browser session you already have, with no tokens, no password and no server of mine. Data stays on your own computer by default. Two opt-in features go further: syncing a due-date file to a GitHub repo you name, and course chat, which sends the course text you select to Anthropic using your own API key."
+outcomeLine: "Unpacked release candidate, not through Chrome Web Store review: 523 automated tests at commit 566ccc2 (236 at an earlier commit), Cornell students only."
 publishedAt: 2026-10-25
 caseStudy: true
 featured: false
@@ -40,13 +40,15 @@ backend and no analytics.
   syllabus into a folder you pick. It only fetches what changed since the last run.
 - **Week schedule.** A weekly page built from your class times and the deadlines.
 - **Course chat.** Ask a question about a course and get an answer with the passages
-  it came from. It is off for every course until you tick that course's box, and it
-  uses your own API key.
+  it came from. It is off for every course until you tick that course's box. It uses
+  your own API key, and when you ask, the selected course text is sent to Anthropic.
 - **Opt-in extras.** A due date file synced to a GitHub repo you name, and a nightly
   file run. Both are off by default.
 
-It is read-only toward every site it touches. It never submits, edits or deletes
-anything on Canvas, Gradescope or Ed.
+It is read-only toward Canvas, Gradescope and Ed: it never submits, edits or deletes
+anything on those sites. The two opt-in features are the exceptions to "stays on your
+computer". Sync writes the due-date file to the GitHub repo you name, and chat sends the
+selected course text to Anthropic. Both are off until you turn them on.
 
 ## How it's built
 
@@ -68,9 +70,10 @@ anything on Canvas, Gradescope or Ed.
 
 ## Measured numbers
 
-From the canvas-archiver repository at the head of pull request #9 (commit
-`a1154c8`), read on 2026-10-25. Test and type results are from running the
-repo's own commands.
+From the canvas-archiver repository. Most rows are as of 2026-10-25 at commit
+`a1154c8`, the head of pull request #9 at that time. The newer test count was
+re-run on 2026-12-09 at commit `566ccc2`. Test and type results come from running
+the repo's own commands.
 
 <div className="border-line my-6 overflow-x-auto rounded-sm border">
 <table className="w-full min-w-[34rem] border-collapse text-left text-sm [&_th]:px-3 [&_th]:py-2 [&_th]:font-semibold [&_td]:px-3 [&_td]:py-2 [&_td]:align-top [&_tr]:border-line [&_tr]:border-b [&_tr:last-child]:border-b-0 [&_thead]:bg-surface [&_td]:text-ink/90 [&_code]:bg-surface [&_code]:border-line [&_code]:rounded-sm [&_code]:border [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.85em]">
@@ -78,10 +81,10 @@ repo's own commands.
     <tr><th>What</th><th>Number</th><th>How it's counted</th></tr>
   </thead>
   <tbody>
-    <tr><td>Automated tests, extension</td><td>236</td><td>All passing, in 16 test files, from <code>npm test</code> in <code>extension/</code></td></tr>
+    <tr><td>Automated tests, extension</td><td>523 at <code>566ccc2</code></td><td>Passing, in 43 test files, re-run on 2026-12-09. It was 236 in 16 files at <code>a1154c8</code> on 2026-10-25</td></tr>
     <tr><td>Type check</td><td>Clean</td><td><code>tsc --noEmit</code> reports no errors</td></tr>
     <tr><td>Automated tests, Python version</td><td>117</td><td>The repo README's figure for the frozen command line tool. I did not re-run these for this page</td></tr>
-    <tr><td>Pull requests</td><td>9</td><td>All open, stacked one on the next, none merged. Only the first milestone is on <code>main</code></td></tr>
+    <tr><td>Pull requests</td><td>Status changed</td><td>On 2026-10-25 nine were open and stacked. Since then #9 and #43 have merged. I have not recounted the rest for this page</td></tr>
     <tr><td>Commits on the stack</td><td>32</td><td>From the first commit on 2026-09-17 to the last on 2026-10-24</td></tr>
     <tr><td>Browser permissions</td><td>3</td><td><code>storage</code>, <code>downloads</code>, <code>alarms</code></td></tr>
     <tr><td>Site addresses it can read</td><td>4</td><td><code>canvas.cornell.edu</code>, <code>www.gradescope.com</code>, <code>edstem.org</code>, <code>us.edstem.org</code></td></tr>
@@ -93,18 +96,17 @@ repo's own commands.
 
 ## Where it stands
 
-Built and tested. Not published. I have not put it on the Chrome Web Store, and it
-has no users, so there are no adoption numbers on this page and I'm not implying
-any.
+A release candidate, loaded unpacked in Chrome. It has not been through Chrome Web
+Store review and is not published there. I have not measured adoption, so there are
+no usage numbers on this page and I'm not implying any.
 
 It is also Cornell only. The only Canvas address in the manifest is Cornell's, and
 adding another school is a one line change plus a new store listing. I chose not to
 widen it, because asking for every Canvas host or every site would make a browser
 review harder and ask for more access than the tool needs.
 
-Two things are still unverified. I have not run the packaged build against a real
-account from start to finish, and the Gradescope reader is a plain text parser that
-has not been checked against a live page.
+Some paths are still unverified. The repo's own status note says the Gradescope, Ed and
+chat paths have not yet been confirmed against a live account.
 
 ## What I'm not claiming
 
